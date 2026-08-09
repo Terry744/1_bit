@@ -14,7 +14,7 @@ func Exit() -> void:
 	pass
 	
 func update(delta:float) -> void:
-	if player.is_on_floor():
+	if player.is_on_floor() and not Input.is_action_pressed("grab"):
 		state_machine.change_state("runstate")
 	
 	if Input.is_action_just_pressed("dash") and player.dashed == false:
@@ -34,21 +34,28 @@ func physics_update(delta:float) -> void:
 
 	if Input.is_action_just_pressed("jump"):
 		state_machine.change_state("walljumpstate")
-	if not player.is_on_wall():
-		state_machine.change_state("fallingstate")
-	
-		
+
+
+
+			
 #---------------------------------------------------------------------------------------------------
 	if direction == -player.get_wall_normal().x and not dash_state.dashing:
 		if player.velocity.y >= 40:
 			player.velocity.y = 40
-	elif direction == 0:
+		
+			
+	elif not Input.is_action_pressed("grab"):
 		state_machine.change_state("fallingstate")
-	else:
+
+	if  direction == player.get_wall_normal().x:
 		coyote_timer += delta
-		if Input.is_action_just_pressed("jump") and coyote_timer<COYOTE_TIME:
+		if coyote_timer < COYOTE_TIME and Input.is_action_just_pressed("jump"):
 			state_machine.change_state("walljumpstate")
-				
+		else:
+			player.velocity.x +=50
+			await get_tree().create_timer(0.01).timeout
+			state_machine.change_state("fallingstate")
+					
 		
 		
 		

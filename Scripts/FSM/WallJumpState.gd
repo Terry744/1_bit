@@ -5,8 +5,9 @@ class_name WallJumpState
 
 var direction:int
 func Enter() -> void:
-	await get_tree().create_timer(0.01).timeout
 	player.velocity = Vector2(150*direction, -300)
+	await get_tree().create_timer(0.01).timeout
+	
 
 	state_machine.change_state("fallingstate")
 func Exit() -> void:

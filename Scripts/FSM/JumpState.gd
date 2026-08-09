@@ -13,7 +13,7 @@ func Exit() -> void:
 	pass
 	
 func update(delta:float) -> void:
-	if player.is_on_wall_only() and -Input.get_axis("left", "right") == player.get_wall_normal().x:
+	if player.is_on_wall_only() and player.velocity.y>0 and -Input.get_axis("left", "right") == player.get_wall_normal().x:
 		state_machine.change_state("wallslidedownstate")
 	if Input.is_action_just_pressed("dash") and player.dashed == false:
 		state_machine.change_state("dashstate")

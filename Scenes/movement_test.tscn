@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://iera3bice1x5" path="res://Scripts/movement_test.gd" id="1_lcbp4"]
 [ext_resource type="Texture2D" uid="uid://c6s38068w163a" path="res://Tilemaps/Asset(1Bit)(Side)(Platformer)(Terrain)V3.png" id="1_txl4c"]
 [ext_resource type="PackedScene" uid="uid://3hh87bc6gktp" path="res://Scenes/player.tscn" id="2_7bx3r"]
+[ext_resource type="PackedScene" uid="uid://uj5u1u8l20y" path="res://Scenes/spring.tscn" id="4_m2jms"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7bx3r"]
 texture = ExtResource("1_txl4c")
@@ -293,8 +294,11 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAHAAkAAAABAAAAAAAHAAkAAAACAAAAAAAHAAk
 tile_set = SubResource("TileSet_3bgkm")
 
 [node name="Player" parent="." unique_id=857192162 instance=ExtResource("2_7bx3r")]
-position = Vector2(44, -30)
+position = Vector2(70, -30)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1288819510]
 position = Vector2(169, 0)
 zoom = Vector2(2, 2)
+
+[node name="spring" parent="." unique_id=199824485 instance=ExtResource("4_m2jms")]
+position = Vector2(217, -8)

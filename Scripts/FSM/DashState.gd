@@ -2,7 +2,8 @@ extends State
 
 class_name DashState
 
-const DASH_SPEED = 600.0
+const DASH_SPEED = 600
+
 const DASH_TIME = 0.15
 const DASH_END_SPEED = 200
 

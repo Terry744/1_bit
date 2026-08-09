@@ -24,6 +24,9 @@ func physics_update(delta:float) -> void:
 	
 	var direction := Input.get_axis("left", "right")
 	
+	
+
+	
 	if not player.is_on_floor():
 		state_machine.change_state("FallingState")
 	

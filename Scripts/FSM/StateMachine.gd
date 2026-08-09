@@ -13,6 +13,7 @@ var current_state : State
 var state:Dictionary={}
 
 
+	
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	for child in get_children():
