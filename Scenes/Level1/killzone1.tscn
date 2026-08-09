@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bif6d7p2r8brp"]
+
+[ext_resource type="Script" uid="uid://rwr75y0fo642" path="res://Scripts/level1/Trick1/killzone1.gd" id="1_gmb04"]
+
+[node name="Killzone" type="Area2D" unique_id=1321076687]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_gmb04")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

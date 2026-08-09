@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://3hh87bc6gktp"]
+
+[ext_resource type="Texture2D" uid="uid://bmv6u7c60bxs8" path="res://player.png" id="1_v0iea"]
+[ext_resource type="Script" uid="uid://cj046jjtgs1js" path="res://Scripts/FSM/StateMachine.gd" id="2_cvnsp"]
+[ext_resource type="Script" uid="uid://cp7cq18u6xbsi" path="res://Scripts/FSM/Run.gd" id="3_6t5aa"]
+[ext_resource type="Script" uid="uid://ci6c2vt31tswm" path="res://Scripts/FSM/State.gd" id="3_vgqql"]
+[ext_resource type="Script" uid="uid://y3lbw8360sv2" path="res://Scripts/FSM/JumpState.gd" id="5_fkybt"]
+[ext_resource type="Script" uid="uid://cesm4833idp2i" path="res://Scripts/FSM/WallSlideDownState.gd" id="6_x3wgy"]
+[ext_resource type="Script" uid="uid://wq3d4v38owjk" path="res://Scripts/FSM/WallJumpState.gd" id="7_3smsa"]
+[ext_resource type="Script" uid="uid://4km0f2h0wwm6" path="res://Scripts/FSM/WallFallingState.gd" id="8_8erm5"]
+[ext_resource type="Script" uid="uid://ci6m4ybdpywo0" path="res://Scripts/FSM/DashState.gd" id="9_f1ek2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qn0a5"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3bgkm"]
+
+[node name="Player" type="CharacterBody2D" unique_id=857192162]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=420945800]
+scale = Vector2(0.1, 0.1)
+texture = SubResource("AtlasTexture_qn0a5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1350147092]
+shape = SubResource("RectangleShape2D_3bgkm")
+
+[node name="StateMachine" type="Node" parent="." unique_id=29674670 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_cvnsp")
+initial_state = NodePath("RunState")
+metadata/_custom_type_script = "uid://cj046jjtgs1js"
+
+[node name="State" type="Node" parent="StateMachine" unique_id=84003609]
+script = ExtResource("3_vgqql")
+metadata/_custom_type_script = "uid://ci6c2vt31tswm"
+
+[node name="RunState" type="Node" parent="StateMachine" unique_id=963118741]
+script = ExtResource("3_6t5aa")
+metadata/_custom_type_script = "uid://cp7cq18u6xbsi"
+
+[node name="JumpState" type="Node" parent="StateMachine" unique_id=1333549245]
+script = ExtResource("5_fkybt")
+metadata/_custom_type_script = "uid://y3lbw8360sv2"
+
+[node name="WallSlideDownState" type="Node" parent="StateMachine" unique_id=1716464945]
+script = ExtResource("6_x3wgy")
+metadata/_custom_type_script = "uid://cesm4833idp2i"
+
+[node name="WallJumpState" type="Node" parent="StateMachine" unique_id=90997541]
+script = ExtResource("7_3smsa")
+metadata/_custom_type_script = "uid://wq3d4v38owjk"
+
+[node name="WallFallingState" type="Node" parent="StateMachine" unique_id=22688815]
+script = ExtResource("8_8erm5")
+metadata/_custom_type_script = "uid://4km0f2h0wwm6"
+
+[node name="DashState" type="Node" parent="StateMachine" unique_id=571224366]
+script = ExtResource("9_f1ek2")
+metadata/_custom_type_script = "uid://ci6m4ybdpywo0"
+
+[node name="Label" type="Label" parent="." unique_id=413393467]
+offset_left = -20.0
+offset_top = -33.0
+offset_right = 20.0
+offset_bottom = -10.0

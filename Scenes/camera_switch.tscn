@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dytd47wnh2dbh"]
+
+[ext_resource type="Script" uid="uid://dsdphqn3100sg" path="res://Scripts/CameraSwitch.gd" id="1_h6j3y"]
+
+[node name="CamraSwitch" type="Area2D" unique_id=1757974397]
+script = ExtResource("1_h6j3y")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
